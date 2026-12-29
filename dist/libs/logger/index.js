@@ -20,9 +20,11 @@ class StandardLogger extends common_1.ConsoleLogger {
         }
         super();
     }
-    log(_, context) {
-        if (context && !StandardLogger.contextsToIgnore.includes(context)) {
-            super.log(this, ...arguments);
+    log(message, ...optionalParams) {
+        const context = optionalParams[optionalParams.length - 1];
+        if (typeof context === "string" &&
+            !StandardLogger.contextsToIgnore.includes(context)) {
+            super.log(message, ...optionalParams);
         }
     }
 }

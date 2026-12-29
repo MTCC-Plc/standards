@@ -15,6 +15,6 @@ interface StandardLoggerConfig {
 export declare class StandardLogger extends ConsoleLogger {
     static contextsToIgnore: string[];
     constructor(config?: StandardLoggerConfig);
-    log(_: any, context?: string): void;
+    log(message: any, ...optionalParams: any[]): void;
 }
 export {};
