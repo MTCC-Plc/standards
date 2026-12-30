@@ -31,9 +31,13 @@ export class StandardLogger extends ConsoleLogger {
     super();
   }
 
-  log(_: any, context?: string): void {
-    if (context && !StandardLogger.contextsToIgnore.includes(context)) {
-      super.log(this, ...arguments);
+  log(message: any, ...optionalParams: any[]): void {
+    const context = optionalParams[optionalParams.length - 1];
+    if (
+      typeof context === "string" &&
+      !StandardLogger.contextsToIgnore.includes(context)
+    ) {
+      super.log(message, ...optionalParams);
     }
   }
 }
